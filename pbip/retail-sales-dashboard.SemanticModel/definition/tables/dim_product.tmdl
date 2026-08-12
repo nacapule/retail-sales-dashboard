@@ -33,3 +33,4 @@ table dim_product
 					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\dim_product.parquet"))
 				in
 					Source
+

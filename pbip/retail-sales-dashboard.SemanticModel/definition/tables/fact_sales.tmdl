@@ -131,8 +131,10 @@ table fact_sales
 		dataType: int64
 		isHidden
 		lineageTag: d3be1774-75b3-45ff-9940-ac0f2773efaa
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: sale_key
+
+		annotation SummarizationSetBy = Automatic
 
 	column invoice_id
 		dataType: string
@@ -185,22 +187,32 @@ table fact_sales
 		dataType: int64
 		isHidden
 		lineageTag: 35ef9e74-87fb-4b44-b74f-afc82ee5e800
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: quantity
 
+		annotation SummarizationSetBy = Automatic
+
 	column unit_price
-		dataType: decimal
+		dataType: double
 		isHidden
 		lineageTag: 416a5c30-a68f-42f8-8135-157406211d00
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: unit_price
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column line_revenue
-		dataType: decimal
+		dataType: double
 		isHidden
 		lineageTag: ca9889fc-2829-4dc5-a5f5-5cef75b187b6
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: line_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition fact_sales = m
 		mode: import
@@ -209,3 +221,4 @@ table fact_sales
 					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\fact_sales.parquet"))
 				in
 					Source
+

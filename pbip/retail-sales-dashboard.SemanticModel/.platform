@@ -1,1 +1,11 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json","metadata":{"type":"SemanticModel","displayName":"retail-sales-dashboard"},"config":{"version":"2.0","logicalId":"6498fd60-8609-4910-a9b7-7efef1ba4d46"}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "retail-sales-dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6498fd60-8609-4910-a9b7-7efef1ba4d46"
+  }
+}

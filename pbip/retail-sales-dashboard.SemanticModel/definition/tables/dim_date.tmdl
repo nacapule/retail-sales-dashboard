@@ -1,6 +1,6 @@
 table dim_date
-	dataCategory: Time
 	lineageTag: 110c0955-208e-4b9f-83d7-98c4d1706911
+	dataCategory: Time
 
 	column date_key
 		dataType: int64
@@ -16,6 +16,8 @@ table dim_date
 		lineageTag: b66dd5ee-d9ce-420c-8a46-c444e7c273e2
 		summarizeBy: none
 		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column year
 		dataType: int64
@@ -34,8 +36,8 @@ table dim_date
 		dataType: string
 		lineageTag: 0945ebd4-e246-482b-9c4a-507d5b2d6a4d
 		summarizeBy: none
-		sortByColumn: quarter_of_year
 		sourceColumn: quarter_name
+		sortByColumn: quarter_of_year
 
 	column month_of_year
 		dataType: int64
@@ -48,8 +50,8 @@ table dim_date
 		dataType: string
 		lineageTag: 4f3e00be-31dc-4582-a609-367ccaa2770d
 		summarizeBy: none
-		sortByColumn: month_of_year
 		sourceColumn: month_name
+		sortByColumn: month_of_year
 
 	column year_month
 		dataType: string
@@ -80,8 +82,8 @@ table dim_date
 		dataType: string
 		lineageTag: 85d93b3a-4431-4eec-bc43-616aea98935b
 		summarizeBy: none
-		sortByColumn: day_of_week
 		sourceColumn: day_name
+		sortByColumn: day_of_week
 
 	column is_weekend
 		dataType: boolean
@@ -96,3 +98,4 @@ table dim_date
 					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\dim_date.parquet"))
 				in
 					Source
+

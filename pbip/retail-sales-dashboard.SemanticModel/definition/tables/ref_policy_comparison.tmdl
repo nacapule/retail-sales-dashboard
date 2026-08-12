@@ -70,3 +70,4 @@ table ref_policy_comparison
 					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"policy", type text}, {"allocated_units", Int64.Type}, {"fill_rate", type number}, {"stockout_rate", type number}, {"holding_cost", type number}, {"shortage_cost", type number}, {"total_cost", type number}})
 				in
 					#"Changed Type"
+

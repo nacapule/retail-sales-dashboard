@@ -82,3 +82,4 @@ table ref_sku_decisions
 					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"sku", type text}, {"description", type text}, {"unit_price", type number}, {"train_mean", type number}, {"train_std", type number}, {"train_positive_median", type number}, {"train_max", type number}, {"active_train_weeks", Int64.Type}, {"proportional_qty", Int64.Type}, {"optimized_qty", Int64.Type}, {"newsvendor_qty", Int64.Type}, {"spike_ratio", type number}})
 				in
 					#"Changed Type"
+

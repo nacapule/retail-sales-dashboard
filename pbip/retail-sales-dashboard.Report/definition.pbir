@@ -1,1 +1,8 @@
-{"version":"1.0","datasetReference":{"byPath":{"path":"../retail-sales-dashboard.SemanticModel"}}}
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../retail-sales-dashboard.SemanticModel"
+    }
+  }
+}

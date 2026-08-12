@@ -34,3 +34,4 @@ table ref_forecast_metrics
 					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"method", type text}, {"wape", type number}, {"bias", type number}, {"mae", type number}})
 				in
 					#"Changed Type"
+

@@ -1,6 +1,16 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["fact_sales","dim_date","dim_product","dim_customer","dim_country","ref_policy_comparison","ref_sku_decisions","ref_forecast_metrics","ProjectFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table fact_sales
 ref table dim_date
@@ -10,3 +20,4 @@ ref table dim_country
 ref table ref_policy_comparison
 ref table ref_sku_decisions
 ref table ref_forecast_metrics
+

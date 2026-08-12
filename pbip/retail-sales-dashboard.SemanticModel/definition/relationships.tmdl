@@ -1,19 +1,16 @@
 relationship df952ac7-3926-4e1d-b2fb-66e8dd69d548
 	fromColumn: fact_sales.date_key
 	toColumn: dim_date.date_key
-	crossFilteringBehavior: oneDirection
 
 relationship f30d9a7a-0064-47f1-9cf4-544c3949b48b
 	fromColumn: fact_sales.product_key
 	toColumn: dim_product.product_key
-	crossFilteringBehavior: oneDirection
 
 relationship 47e08f44-539a-47ab-8515-87ba2adc796e
 	fromColumn: fact_sales.customer_key
 	toColumn: dim_customer.customer_key
-	crossFilteringBehavior: oneDirection
 
 relationship 8b91243d-3390-47fe-a01a-7e544a7a2c78
 	fromColumn: fact_sales.country_key
 	toColumn: dim_country.country_key
-	crossFilteringBehavior: oneDirection
+

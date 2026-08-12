@@ -10,8 +10,8 @@ table dim_country
 
 	column country
 		dataType: string
-		dataCategory: Country
 		lineageTag: f629f8dd-8acb-4e48-aba6-53ff53c4b9a7
+		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: country
 
@@ -22,3 +22,4 @@ table dim_country
 					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\dim_country.parquet"))
 				in
 					Source
+

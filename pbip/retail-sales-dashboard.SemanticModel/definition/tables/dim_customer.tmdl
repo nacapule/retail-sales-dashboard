@@ -20,229 +20,220 @@ table dim_customer
 		summarizeBy: none
 		sourceColumn: is_identified
 
-	column recency_days = ```
-		VAR CustomerKey = dim_customer[customer_key]
-		VAR LastSaleTimestamp =
-			MAXX(
-				FILTER(
-					ALL(fact_sales),
-					fact_sales[customer_key] = CustomerKey
-						&& fact_sales[line_type] = "Sale"
-				),
-				fact_sales[invoice_ts]
-			)
-		VAR AnchorTimestamp =
-			MAXX(
-				FILTER(ALL(fact_sales), fact_sales[line_type] = "Sale"),
-				fact_sales[invoice_ts]
-			)
-		RETURN
-			IF(
-				CustomerKey <> 0 && NOT ISBLANK(LastSaleTimestamp),
-				DATEDIFF(LastSaleTimestamp, AnchorTimestamp, DAY),
-				BLANK()
-			)
-		```
-		dataType: int64
-		formatString: #,0
-		lineageTag: a6e05a9b-844c-48f9-ace2-07b2e506a6f8
-		summarizeBy: none
-
-	column frequency_orders = ```
-		VAR CustomerKey = dim_customer[customer_key]
-		VAR SaleOrders =
-			COUNTROWS(
-				SUMMARIZE(
+	column recency_days =
+			VAR CustomerKey = dim_customer[customer_key]
+			VAR LastSaleTimestamp =
+				MAXX(
 					FILTER(
 						ALL(fact_sales),
 						fact_sales[customer_key] = CustomerKey
 							&& fact_sales[line_type] = "Sale"
 					),
-					fact_sales[invoice_id]
+					fact_sales[invoice_ts]
 				)
-			)
-		RETURN
-			IF(CustomerKey <> 0 && SaleOrders > 0, SaleOrders, BLANK())
-		```
+			VAR AnchorTimestamp =
+				MAXX(
+					FILTER(ALL(fact_sales), fact_sales[line_type] = "Sale"),
+					fact_sales[invoice_ts]
+				)
+			RETURN
+				IF(
+					CustomerKey <> 0 && NOT ISBLANK(LastSaleTimestamp),
+					DATEDIFF(LastSaleTimestamp, AnchorTimestamp, DAY),
+					BLANK()
+				)
+		dataType: int64
+		formatString: #,0
+		lineageTag: a6e05a9b-844c-48f9-ace2-07b2e506a6f8
+		summarizeBy: none
+
+	column frequency_orders =
+			VAR CustomerKey = dim_customer[customer_key]
+			VAR SaleOrders =
+				COUNTROWS(
+					SUMMARIZE(
+						FILTER(
+							ALL(fact_sales),
+							fact_sales[customer_key] = CustomerKey
+								&& fact_sales[line_type] = "Sale"
+						),
+						fact_sales[invoice_id]
+					)
+				)
+			RETURN
+				IF(CustomerKey <> 0 && SaleOrders > 0, SaleOrders, BLANK())
 		dataType: int64
 		formatString: #,0
 		lineageTag: 894dcad5-9683-49bf-bbb0-54b0556eba50
 		summarizeBy: none
 
-	column monetary_net = ```
-		VAR CustomerKey = dim_customer[customer_key]
-		VAR SaleLineCount =
-			COUNTROWS(
-				FILTER(
-					ALL(fact_sales),
-					fact_sales[customer_key] = CustomerKey
-						&& fact_sales[line_type] = "Sale"
+	column monetary_net =
+			VAR CustomerKey = dim_customer[customer_key]
+			VAR SaleLineCount =
+				COUNTROWS(
+					FILTER(
+						ALL(fact_sales),
+						fact_sales[customer_key] = CustomerKey
+							&& fact_sales[line_type] = "Sale"
+					)
 				)
-			)
-		VAR MonetaryNet =
-			SUMX(
-				FILTER(
-					ALL(fact_sales),
-					fact_sales[customer_key] = CustomerKey
-						&& fact_sales[line_type] IN { "Sale", "Return" }
-				),
-				fact_sales[line_revenue]
-			)
-		RETURN
-			IF(CustomerKey <> 0 && SaleLineCount > 0, MonetaryNet, BLANK())
-		```
+			VAR MonetaryNet =
+				SUMX(
+					FILTER(
+						ALL(fact_sales),
+						fact_sales[customer_key] = CustomerKey
+							&& fact_sales[line_type] IN { "Sale", "Return" }
+					),
+					fact_sales[line_revenue]
+				)
+			RETURN
+				IF(CustomerKey <> 0 && SaleLineCount > 0, MonetaryNet, BLANK())
 		dataType: decimal
 		formatString: £#,0
 		lineageTag: 4fa040ae-0178-44d2-8930-4da13f5dc3e8
 		summarizeBy: none
 
-	column r_score = ```
-		VAR ScoredCustomers =
-			FILTER(
-				ALL(
-					dim_customer[customer_key],
+	column r_score =
+			VAR ScoredCustomers =
+				FILTER(
+					ALL(
+						dim_customer[customer_key],
+						dim_customer[recency_days],
+						dim_customer[frequency_orders]
+					),
+					dim_customer[customer_key] <> 0
+						&& NOT ISBLANK(dim_customer[recency_days])
+						&& NOT ISBLANK(dim_customer[frequency_orders])
+				)
+			VAR CustomerCount = COUNTROWS(ScoredCustomers)
+			VAR CustomerRank =
+				RANKX(
+					ScoredCustomers,
 					dim_customer[recency_days],
-					dim_customer[frequency_orders]
-				),
-				dim_customer[customer_key] <> 0
-					&& NOT ISBLANK(dim_customer[recency_days])
-					&& NOT ISBLANK(dim_customer[frequency_orders])
-			)
-		VAR CustomerCount = COUNTROWS(ScoredCustomers)
-		VAR CustomerRank =
-			RANKX(
-				ScoredCustomers,
-				dim_customer[recency_days],
-				dim_customer[recency_days],
-				DESC,
-				SKIP
-			)
-		VAR Score = CEILING(DIVIDE(CustomerRank * 5, CustomerCount), 1)
-		RETURN
-			IF(
-				NOT ISBLANK(dim_customer[recency_days]) && CustomerCount > 0,
-				MAX(1, MIN(5, Score)),
-				BLANK()
-			)
-		```
+					dim_customer[recency_days],
+					DESC,
+					SKIP
+				)
+			VAR Score = CEILING(DIVIDE(CustomerRank * 5, CustomerCount), 1)
+			RETURN
+				IF(
+					NOT ISBLANK(dim_customer[recency_days]) && CustomerCount > 0,
+					MAX(1, MIN(5, Score)),
+					BLANK()
+				)
 		dataType: int64
 		lineageTag: c1dd4d80-24e4-4e36-ad62-7da5a5565f07
 		summarizeBy: none
 
-	column f_score = ```
-		VAR ScoredCustomers =
-			FILTER(
-				ALL(dim_customer[customer_key], dim_customer[frequency_orders]),
-				dim_customer[customer_key] <> 0
-					&& NOT ISBLANK(dim_customer[frequency_orders])
-			)
-		VAR CustomerCount = COUNTROWS(ScoredCustomers)
-		// SKIP keeps tied frequencies together; skipped positions preserve population-based quintile cutoffs.
-		VAR CustomerRank =
-			RANKX(
-				ScoredCustomers,
-				dim_customer[frequency_orders],
-				dim_customer[frequency_orders],
-				ASC,
-				SKIP
-			)
-		VAR Score = CEILING(DIVIDE(CustomerRank * 5, CustomerCount), 1)
-		RETURN
-			IF(
-				NOT ISBLANK(dim_customer[frequency_orders]) && CustomerCount > 0,
-				MAX(1, MIN(5, Score)),
-				BLANK()
-			)
-		```
+	column f_score =
+			VAR ScoredCustomers =
+				FILTER(
+					ALL(dim_customer[customer_key], dim_customer[frequency_orders]),
+					dim_customer[customer_key] <> 0
+						&& NOT ISBLANK(dim_customer[frequency_orders])
+				)
+			VAR CustomerCount = COUNTROWS(ScoredCustomers)
+			// SKIP keeps tied frequencies together; skipped positions preserve population-based quintile cutoffs.
+			VAR CustomerRank =
+				RANKX(
+					ScoredCustomers,
+					dim_customer[frequency_orders],
+					dim_customer[frequency_orders],
+					ASC,
+					SKIP
+				)
+			VAR Score = CEILING(DIVIDE(CustomerRank * 5, CustomerCount), 1)
+			RETURN
+				IF(
+					NOT ISBLANK(dim_customer[frequency_orders]) && CustomerCount > 0,
+					MAX(1, MIN(5, Score)),
+					BLANK()
+				)
 		dataType: int64
 		lineageTag: ce7f2dd2-064c-469c-a3c7-7a32265759b7
 		summarizeBy: none
 
-	column m_score = ```
-		VAR ScoredCustomers =
-			FILTER(
-				ALL(
-					dim_customer[customer_key],
-					dim_customer[frequency_orders],
-					dim_customer[monetary_net]
-				),
-				dim_customer[customer_key] <> 0
-					&& NOT ISBLANK(dim_customer[frequency_orders])
-					&& NOT ISBLANK(dim_customer[monetary_net])
-			)
-		VAR CustomerCount = COUNTROWS(ScoredCustomers)
-		VAR CustomerRank =
-			RANKX(
-				ScoredCustomers,
-				dim_customer[monetary_net],
-				dim_customer[monetary_net],
-				ASC,
-				SKIP
-			)
-		VAR Score = CEILING(DIVIDE(CustomerRank * 5, CustomerCount), 1)
-		RETURN
-			IF(
-				NOT ISBLANK(dim_customer[frequency_orders]) && CustomerCount > 0,
-				MAX(1, MIN(5, Score)),
-				BLANK()
-			)
-		```
+	column m_score =
+			VAR ScoredCustomers =
+				FILTER(
+					ALL(
+						dim_customer[customer_key],
+						dim_customer[frequency_orders],
+						dim_customer[monetary_net]
+					),
+					dim_customer[customer_key] <> 0
+						&& NOT ISBLANK(dim_customer[frequency_orders])
+						&& NOT ISBLANK(dim_customer[monetary_net])
+				)
+			VAR CustomerCount = COUNTROWS(ScoredCustomers)
+			VAR CustomerRank =
+				RANKX(
+					ScoredCustomers,
+					dim_customer[monetary_net],
+					dim_customer[monetary_net],
+					ASC,
+					SKIP
+				)
+			VAR Score = CEILING(DIVIDE(CustomerRank * 5, CustomerCount), 1)
+			RETURN
+				IF(
+					NOT ISBLANK(dim_customer[frequency_orders]) && CustomerCount > 0,
+					MAX(1, MIN(5, Score)),
+					BLANK()
+				)
 		dataType: int64
 		lineageTag: e918566d-0346-4991-a66e-4b5cfa6ab5e6
 		summarizeBy: none
 
-	column fm_score = ```
-		IF(
-			ISBLANK(dim_customer[f_score]) || ISBLANK(dim_customer[m_score]),
-			BLANK(),
-			ROUND((dim_customer[f_score] + dim_customer[m_score]) / 2, 0)
-		)
-		```
+	column fm_score =
+			IF(
+				ISBLANK(dim_customer[f_score]) || ISBLANK(dim_customer[m_score]),
+				BLANK(),
+				ROUND((dim_customer[f_score] + dim_customer[m_score]) / 2, 0)
+			)
 		dataType: int64
 		lineageTag: d0f0f150-022b-4abd-a3a1-90efe8d69d58
 		summarizeBy: none
 
-	column rfm_segment = ```
-		IF(
-			ISBLANK(dim_customer[r_score]) || ISBLANK(dim_customer[fm_score]),
-			"Not scored",
-			SWITCH(
-				TRUE(),
-				dim_customer[r_score] >= 4 && dim_customer[fm_score] >= 4, "Champions",
-				dim_customer[r_score] >= 3 && dim_customer[fm_score] >= 3, "Loyal",
-				dim_customer[r_score] >= 4, "Potential loyalist",
-				dim_customer[r_score] = 3, "Promising",
-				dim_customer[r_score] = 2 && dim_customer[fm_score] >= 3, "At risk",
-				dim_customer[r_score] = 2, "Hibernating",
-				dim_customer[r_score] = 1 && dim_customer[fm_score] >= 4, "Can't lose them",
-				dim_customer[r_score] = 1, "Lost",
-				"Not scored"
+	column rfm_segment =
+			IF(
+				ISBLANK(dim_customer[r_score]) || ISBLANK(dim_customer[fm_score]),
+				"Not scored",
+				SWITCH(
+					TRUE(),
+					dim_customer[r_score] >= 4 && dim_customer[fm_score] >= 4, "Champions",
+					dim_customer[r_score] >= 3 && dim_customer[fm_score] >= 3, "Loyal",
+					dim_customer[r_score] >= 4, "Potential loyalist",
+					dim_customer[r_score] = 3, "Promising",
+					dim_customer[r_score] = 2 && dim_customer[fm_score] >= 3, "At risk",
+					dim_customer[r_score] = 2, "Hibernating",
+					dim_customer[r_score] = 1 && dim_customer[fm_score] >= 4, "Can't lose them",
+					dim_customer[r_score] = 1, "Lost",
+					"Not scored"
+				)
 			)
-		)
-		```
 		dataType: string
 		lineageTag: 3e078f57-d504-43d3-9db1-38d355faf863
 		summarizeBy: none
 		sortByColumn: rfm_sort
 
-	column rfm_sort = ```
-		IF(
-			ISBLANK(dim_customer[r_score]) || ISBLANK(dim_customer[fm_score]),
-			9,
-			SWITCH(
-				TRUE(),
-				dim_customer[r_score] >= 4 && dim_customer[fm_score] >= 4, 1,
-				dim_customer[r_score] >= 3 && dim_customer[fm_score] >= 3, 2,
-				dim_customer[r_score] >= 4, 3,
-				dim_customer[r_score] = 3, 4,
-				dim_customer[r_score] = 2 && dim_customer[fm_score] >= 3, 5,
-				dim_customer[r_score] = 2, 6,
-				dim_customer[r_score] = 1 && dim_customer[fm_score] >= 4, 7,
-				dim_customer[r_score] = 1, 8,
-				9
+	column rfm_sort =
+			IF(
+				ISBLANK(dim_customer[r_score]) || ISBLANK(dim_customer[fm_score]),
+				9,
+				SWITCH(
+					TRUE(),
+					dim_customer[r_score] >= 4 && dim_customer[fm_score] >= 4, 1,
+					dim_customer[r_score] >= 3 && dim_customer[fm_score] >= 3, 2,
+					dim_customer[r_score] >= 4, 3,
+					dim_customer[r_score] = 3, 4,
+					dim_customer[r_score] = 2 && dim_customer[fm_score] >= 3, 5,
+					dim_customer[r_score] = 2, 6,
+					dim_customer[r_score] = 1 && dim_customer[fm_score] >= 4, 7,
+					dim_customer[r_score] = 1, 8,
+					9
+				)
 			)
-		)
-		```
 		dataType: int64
 		isHidden
 		lineageTag: 10af7dbf-2bd5-42ff-8294-d2dd209b5d4d
@@ -255,3 +246,4 @@ table dim_customer
 					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\dim_customer.parquet"))
 				in
 					Source
+
