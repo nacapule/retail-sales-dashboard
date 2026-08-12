@@ -3,3 +3,5 @@ data/raw/
 warehouse/
 exports/*
 !exports/qa_summary.md
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

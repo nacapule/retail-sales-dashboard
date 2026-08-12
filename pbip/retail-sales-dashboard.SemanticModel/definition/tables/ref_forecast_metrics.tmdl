@@ -1,0 +1,36 @@
+table ref_forecast_metrics
+	lineageTag: 3f2f6d3d-96b9-401d-ba3c-22a12faf0d63
+
+	column method
+		dataType: string
+		lineageTag: c8d4951a-8305-45de-9f2b-9ac684d50cab
+		summarizeBy: none
+		sourceColumn: method
+
+	column wape
+		dataType: double
+		lineageTag: 2d2aed68-a92b-4ee1-ac53-15aaacd423b0
+		summarizeBy: none
+		sourceColumn: wape
+
+	column bias
+		dataType: double
+		lineageTag: 6ff3ebb3-f633-43b0-8069-202810452fee
+		summarizeBy: none
+		sourceColumn: bias
+
+	column mae
+		dataType: double
+		lineageTag: 9d1fcfb0-dc88-453d-80c7-d024f1cfd188
+		summarizeBy: none
+		sourceColumn: mae
+
+	partition ref_forecast_metrics = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\reference\ref_forecast_metrics.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"method", type text}, {"wape", type number}, {"bias", type number}, {"mae", type number}})
+				in
+					#"Changed Type"

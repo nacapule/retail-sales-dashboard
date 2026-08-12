@@ -1,0 +1,211 @@
+table fact_sales
+	lineageTag: 82e25ed6-6b1a-4e3e-af58-6398ff4192d0
+
+	measure 'Gross Sales' = CALCULATE(SUM(fact_sales[line_revenue]), fact_sales[line_type] = "Sale")
+		formatString: £#,0
+		displayFolder: Sales
+		description: Revenue from sale lines before returns.
+		lineageTag: 31c12276-721b-43b9-a04d-bfce06d6211a
+
+	measure 'Returns Value' = -CALCULATE(SUM(fact_sales[line_revenue]), fact_sales[line_type] = "Return")
+		formatString: £#,0
+		displayFolder: Sales
+		description: Absolute value of revenue returned.
+		lineageTag: 517a7616-23aa-4520-8cc9-5818046eef26
+
+	measure 'Net Revenue' = SUM(fact_sales[line_revenue])
+		formatString: £#,0
+		displayFolder: Sales
+		description: Sale revenue net of returns.
+		lineageTag: e3251775-610f-4a2e-a967-ec68a30d34a3
+
+	measure 'Return Rate %' = DIVIDE([Returns Value], [Gross Sales])
+		formatString: 0.0%
+		displayFolder: Sales
+		description: Returned value as a share of gross sales.
+		lineageTag: cd289986-5a72-4742-94e8-4245bb02023c
+
+	measure 'Units Sold' = CALCULATE(SUM(fact_sales[quantity]), fact_sales[line_type] = "Sale")
+		formatString: #,0
+		displayFolder: Sales
+		description: Units on sale lines.
+		lineageTag: d47da607-dd94-4338-aa39-b465354e7335
+
+	measure 'Units Returned' = -CALCULATE(SUM(fact_sales[quantity]), fact_sales[line_type] = "Return")
+		formatString: #,0
+		displayFolder: Sales
+		description: Absolute number of units returned.
+		lineageTag: 6fae189f-116c-401b-b1fc-71df2996b540
+
+	measure 'Net Units' = SUM(fact_sales[quantity])
+		formatString: #,0
+		displayFolder: Sales
+		description: Units sold net of returned units.
+		lineageTag: 59d189ea-ce13-4d42-9146-cb69edab7050
+
+	measure Orders = CALCULATE(DISTINCTCOUNT(fact_sales[invoice_id]), fact_sales[line_type] = "Sale")
+		formatString: #,0
+		displayFolder: Orders
+		description: Distinct invoices containing sale lines.
+		lineageTag: 4cb25b89-fdda-4f06-b0b9-fc635d3ece6b
+
+	measure 'Average Order Value' = DIVIDE([Gross Sales], [Orders])
+		formatString: £#,0.00
+		displayFolder: Orders
+		description: Gross sales per sale order.
+		lineageTag: f8af4d8b-9aac-4206-9128-270b1c735245
+
+	measure 'Items per Order' = DIVIDE([Units Sold], [Orders])
+		formatString: 0.0
+		displayFolder: Orders
+		description: Average units sold per sale order.
+		lineageTag: 971ad42a-76a6-4883-9873-3e9eb08e705c
+
+	measure 'Average Selling Price' = DIVIDE([Gross Sales], [Units Sold])
+		formatString: £#,0.00
+		displayFolder: Orders
+		description: Gross sales per unit sold.
+		lineageTag: f7790785-a153-488d-a806-7fa23778e44e
+
+	measure 'Products Sold' = CALCULATE(DISTINCTCOUNT(fact_sales[product_key]), fact_sales[line_type] = "Sale")
+		formatString: #,0
+		displayFolder: Orders
+		description: Distinct products appearing on sale lines.
+		lineageTag: ec2fa39b-3afa-4878-936e-208e8c82ceec
+
+	measure 'Active Customers' = CALCULATE(DISTINCTCOUNT(fact_sales[customer_key]), fact_sales[line_type] = "Sale", fact_sales[customer_key] <> 0)
+		formatString: #,0
+		displayFolder: Customers
+		description: Identified customers with sale activity.
+		lineageTag: 3e8dcb46-f8bc-4a0b-b194-0b9970e9b68d
+
+	measure 'Revenue per Customer' = DIVIDE(CALCULATE([Gross Sales], fact_sales[customer_key] <> 0), [Active Customers])
+		formatString: £#,0.00
+		displayFolder: Customers
+		description: Identified-customer gross sales per active customer.
+		lineageTag: a432155b-4956-47e6-8b12-463ebbe919c2
+
+	measure 'Guest Revenue Share' = DIVIDE(CALCULATE([Gross Sales], fact_sales[customer_key] = 0), [Gross Sales])
+		formatString: 0.0%
+		displayFolder: Customers
+		description: Guest gross sales as a share of gross sales.
+		lineageTag: 62e1575c-166c-4a1c-a3fc-f3f4051f1335
+
+	measure 'Gross Sales PY' = CALCULATE([Gross Sales], SAMEPERIODLASTYEAR(dim_date[date]))
+		formatString: £#,0
+		displayFolder: Time intelligence
+		description: Gross sales for the comparable prior-year period.
+		lineageTag: a5103185-24da-4162-82f6-f8b8ea78eea8
+
+	measure 'Gross Sales YoY %' = DIVIDE([Gross Sales] - [Gross Sales PY], [Gross Sales PY])
+		formatString: +0.0%;-0.0%
+		displayFolder: Time intelligence
+		description: Year-over-year change in gross sales.
+		lineageTag: 57c9a6f2-19d5-48b3-819c-d13c6e6e3fe4
+
+	measure 'Net Revenue YTD' = TOTALYTD([Net Revenue], dim_date[date])
+		formatString: £#,0
+		displayFolder: Time intelligence
+		description: Net revenue from the start of the year through the current date.
+		lineageTag: d8058e3e-70c0-4c53-b7b5-eb756781f9b7
+
+	measure 'Gross Sales Rolling 28d' = CALCULATE([Gross Sales], DATESINPERIOD(dim_date[date], MAX(dim_date[date]), -28, DAY))
+		formatString: £#,0
+		displayFolder: Time intelligence
+		description: Gross sales over the trailing 28-day period.
+		lineageTag: 9a10a917-15f8-470a-897c-66ab8a28fad6
+
+	measure 'Orders PY' = CALCULATE([Orders], SAMEPERIODLASTYEAR(dim_date[date]))
+		formatString: #,0
+		displayFolder: Time intelligence
+		description: Orders for the comparable prior-year period.
+		lineageTag: 282cf84e-b438-4630-a472-f98c97968622
+
+	measure 'Orders YoY %' = DIVIDE([Orders] - [Orders PY], [Orders PY])
+		formatString: +0.0%;-0.0%
+		displayFolder: Time intelligence
+		description: Year-over-year change in orders.
+		lineageTag: d699c550-2bc8-4590-8535-c1e74dcc2a9b
+
+	column sale_key
+		dataType: int64
+		isHidden
+		lineageTag: d3be1774-75b3-45ff-9940-ac0f2773efaa
+		summarizeBy: none
+		sourceColumn: sale_key
+
+	column invoice_id
+		dataType: string
+		lineageTag: f9c5c240-f93a-4c8b-9154-b2771328b43e
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+	column line_type
+		dataType: string
+		lineageTag: 3520483f-fc36-45ff-95fc-b130a15275fb
+		summarizeBy: none
+		sourceColumn: line_type
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 7d232598-142a-46ae-8d89-2532a618017e
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column invoice_ts
+		dataType: dateTime
+		isHidden
+		lineageTag: 8095483a-8a3c-4936-8a09-dde6ace2201a
+		summarizeBy: none
+		sourceColumn: invoice_ts
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 375e99e2-4c4b-46d6-848c-7bc277dcc9ec
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		lineageTag: bcbb6d78-c548-46c2-970a-adf99fc4974c
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column country_key
+		dataType: int64
+		isHidden
+		lineageTag: 6016aa32-c6f4-45b7-ac41-2a6032b99eaa
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column quantity
+		dataType: int64
+		isHidden
+		lineageTag: 35ef9e74-87fb-4b44-b74f-afc82ee5e800
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: decimal
+		isHidden
+		lineageTag: 416a5c30-a68f-42f8-8135-157406211d00
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column line_revenue
+		dataType: decimal
+		isHidden
+		lineageTag: ca9889fc-2829-4dc5-a5f5-5cef75b187b6
+		summarizeBy: none
+		sourceColumn: line_revenue
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\fact_sales.parquet"))
+				in
+					Source

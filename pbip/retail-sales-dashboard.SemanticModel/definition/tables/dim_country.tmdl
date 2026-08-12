@@ -1,0 +1,24 @@
+table dim_country
+	lineageTag: 4959d947-0bde-4122-8d03-3cae097805ec
+
+	column country_key
+		dataType: int64
+		isHidden
+		lineageTag: 4d08c16f-4e66-4a2d-99c6-05a94fd75fdb
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column country
+		dataType: string
+		dataCategory: Country
+		lineageTag: f629f8dd-8acb-4e48-aba6-53ff53c4b9a7
+		summarizeBy: none
+		sourceColumn: country
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\dim_country.parquet"))
+				in
+					Source

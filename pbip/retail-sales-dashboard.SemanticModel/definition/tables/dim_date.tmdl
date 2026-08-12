@@ -1,0 +1,98 @@
+table dim_date
+	dataCategory: Time
+	lineageTag: 110c0955-208e-4b9f-83d7-98c4d1706911
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 8fcd811a-44d1-40f6-9e89-7f1615407638
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: b66dd5ee-d9ce-420c-8a46-c444e7c273e2
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		lineageTag: a7db9555-a363-4b5e-93b8-4c75f35e0ea6
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter_of_year
+		dataType: int64
+		isHidden
+		lineageTag: e3073aa7-622a-46a2-a1ca-e44000e192bc
+		summarizeBy: none
+		sourceColumn: quarter_of_year
+
+	column quarter_name
+		dataType: string
+		lineageTag: 0945ebd4-e246-482b-9c4a-507d5b2d6a4d
+		summarizeBy: none
+		sortByColumn: quarter_of_year
+		sourceColumn: quarter_name
+
+	column month_of_year
+		dataType: int64
+		isHidden
+		lineageTag: a48695a0-f5cf-4bf8-b890-baae9c3a6274
+		summarizeBy: none
+		sourceColumn: month_of_year
+
+	column month_name
+		dataType: string
+		lineageTag: 4f3e00be-31dc-4582-a609-367ccaa2770d
+		summarizeBy: none
+		sortByColumn: month_of_year
+		sourceColumn: month_name
+
+	column year_month
+		dataType: string
+		lineageTag: 58a46119-d367-4f91-863d-1820fb70faeb
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column iso_week
+		dataType: int64
+		lineageTag: 0cfb50a3-1345-4cc3-b8b5-9fc0bdfb23be
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	column day_of_month
+		dataType: int64
+		lineageTag: 72419d43-ddb4-4fef-99d9-327858053cc8
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week
+		dataType: int64
+		isHidden
+		lineageTag: f4b90327-9ea8-46e7-a98c-6fa94da03a62
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column day_name
+		dataType: string
+		lineageTag: 85d93b3a-4431-4eec-bc43-616aea98935b
+		summarizeBy: none
+		sortByColumn: day_of_week
+		sourceColumn: day_name
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: dc1d4834-1d7c-4752-b9c4-f3651d409938
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\dim_date.parquet"))
+				in
+					Source

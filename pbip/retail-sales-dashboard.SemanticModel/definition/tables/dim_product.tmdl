@@ -1,0 +1,35 @@
+table dim_product
+	lineageTag: 18ceadfb-1db7-49c2-9f85-d4c57f3f8979
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 4701663b-f942-48b2-b8fa-82a6e98598bc
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column stock_code
+		dataType: string
+		lineageTag: 08d832bb-1619-4038-a47b-c90d47950ced
+		summarizeBy: none
+		sourceColumn: stock_code
+
+	column description
+		dataType: string
+		lineageTag: aba17392-05bb-4d96-9b24-b9d5194448b5
+		summarizeBy: none
+		sourceColumn: description
+
+	column product_type
+		dataType: string
+		lineageTag: 079e6a24-7f05-4bed-8222-eb66a99a5deb
+		summarizeBy: none
+		sourceColumn: product_type
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(ProjectFolder & "\exports\parquet\dim_product.parquet"))
+				in
+					Source

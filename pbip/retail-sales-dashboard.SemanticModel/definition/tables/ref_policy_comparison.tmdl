@@ -1,0 +1,72 @@
+table ref_policy_comparison
+	lineageTag: 91ca2f15-be75-4cf6-aa3e-52a18a0d451f
+
+	measure 'Selected Fill Rate' = SELECTEDVALUE(ref_policy_comparison[fill_rate])
+		formatString: 0.0%
+		displayFolder: Replenishment
+		description: Fill rate for the selected replenishment policy.
+		lineageTag: 51418a0f-ff7b-49a1-9167-50e7873264ff
+
+	measure 'Selected Total Cost' = SELECTEDVALUE(ref_policy_comparison[total_cost])
+		formatString: £#,0
+		displayFolder: Replenishment
+		description: Total cost for the selected replenishment policy.
+		lineageTag: 8faae27d-4dae-4726-b23a-b68e2176cad1
+
+	measure 'Capacity Units' = SELECTEDVALUE(ref_policy_comparison[allocated_units])
+		formatString: #,0
+		displayFolder: Replenishment
+		description: Allocated capacity for the selected replenishment policy.
+		lineageTag: f5a99ebb-fb96-47e0-9bb3-e6feb28eba2e
+
+	column policy
+		dataType: string
+		lineageTag: 5cd7feca-f3af-45c9-8a94-96bcf846e12a
+		summarizeBy: none
+		sourceColumn: policy
+
+	column allocated_units
+		dataType: int64
+		lineageTag: f43e74cb-a421-4e35-af96-be91cecf44cf
+		summarizeBy: none
+		sourceColumn: allocated_units
+
+	column fill_rate
+		dataType: double
+		lineageTag: 11b39570-f780-43e2-a55b-ed7f1e28a41e
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+	column stockout_rate
+		dataType: double
+		lineageTag: 036d3314-d426-4929-94ad-608005983a58
+		summarizeBy: none
+		sourceColumn: stockout_rate
+
+	column holding_cost
+		dataType: double
+		lineageTag: 2c494dc3-8726-43e2-80da-f95886c8537a
+		summarizeBy: none
+		sourceColumn: holding_cost
+
+	column shortage_cost
+		dataType: double
+		lineageTag: a0c7c798-fd4d-4bb1-90bd-c1a3c11e3f8c
+		summarizeBy: none
+		sourceColumn: shortage_cost
+
+	column total_cost
+		dataType: double
+		lineageTag: 3f5806b7-f4f4-456e-bb38-a723c10e5b16
+		summarizeBy: none
+		sourceColumn: total_cost
+
+	partition ref_policy_comparison = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\reference\ref_policy_comparison.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"policy", type text}, {"allocated_units", Int64.Type}, {"fill_rate", type number}, {"stockout_rate", type number}, {"holding_cost", type number}, {"shortage_cost", type number}, {"total_cost", type number}})
+				in
+					#"Changed Type"

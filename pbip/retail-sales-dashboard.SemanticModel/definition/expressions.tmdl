@@ -1,0 +1,2 @@
+expression ProjectFolder = "C:\Users\alejandro\retail-sales-dashboard" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 355b183b-ae86-4941-ac3f-4371f976210f
