@@ -65,7 +65,7 @@ table ref_policy_comparison
 		mode: import
 		source =
 				let
-					Source = Csv.Document(File.Contents(ProjectFolder & "\data\reference\ref_policy_comparison.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\reference\policy_comparison.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"policy", type text}, {"allocated_units", Int64.Type}, {"fill_rate", type number}, {"stockout_rate", type number}, {"holding_cost", type number}, {"shortage_cost", type number}, {"total_cost", type number}})
 				in
