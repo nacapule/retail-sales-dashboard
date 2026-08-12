@@ -1,22 +1,22 @@
 table ref_policy_comparison
 	lineageTag: 91ca2f15-be75-4cf6-aa3e-52a18a0d451f
 
+	/// Fill rate for the selected replenishment policy.
 	measure 'Selected Fill Rate' = SELECTEDVALUE(ref_policy_comparison[fill_rate])
 		formatString: 0.0%
 		displayFolder: Replenishment
-		description: Fill rate for the selected replenishment policy.
 		lineageTag: 51418a0f-ff7b-49a1-9167-50e7873264ff
 
+	/// Total cost for the selected replenishment policy.
 	measure 'Selected Total Cost' = SELECTEDVALUE(ref_policy_comparison[total_cost])
 		formatString: £#,0
 		displayFolder: Replenishment
-		description: Total cost for the selected replenishment policy.
 		lineageTag: 8faae27d-4dae-4726-b23a-b68e2176cad1
 
+	/// Allocated capacity for the selected replenishment policy.
 	measure 'Capacity Units' = SELECTEDVALUE(ref_policy_comparison[allocated_units])
 		formatString: #,0
 		displayFolder: Replenishment
-		description: Allocated capacity for the selected replenishment policy.
 		lineageTag: f5a99ebb-fb96-47e0-9bb3-e6feb28eba2e
 
 	column policy
