@@ -1,0 +1,5 @@
+.DS_Store
+data/raw/
+warehouse/
+exports/*
+!exports/qa_summary.md
