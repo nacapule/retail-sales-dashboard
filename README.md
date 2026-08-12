@@ -8,9 +8,10 @@ that project decides weekly order quantities; this one covers the full path from
 workbook to report page — typed staging, dimensional warehouse, semantic model, and
 report, all reviewable as text.
 
-Work in progress. The data layer below is complete and QA-checked; the semantic model
-and report pages are being built next, with the Power BI project stored in PBIP/TMDL
-format so measures and tables live in version control as code.
+Work in progress. The data layer and the semantic model are complete: the Power BI
+project is stored in PBIP/TMDL format ([pbip/](pbip/), documented in
+[docs/semantic-model.md](docs/semantic-model.md)), so tables, relationships, and all
+measures live in version control as reviewable text. Report pages are next.
 
 ## Data layer
 
