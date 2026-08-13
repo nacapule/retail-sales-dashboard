@@ -88,28 +88,28 @@
           ]
         }
       }
-    }
-  },
-  "visualContainerObjects": {
-    "title": [
-      {
-        "properties": {
-          "show": {
-            "expr": {
-              "Literal": {
-                "Value": "true"
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
               }
-            }
-          },
-          "text": {
-            "expr": {
-              "Literal": {
-                "Value": "'SKU allocation decisions'"
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SKU allocation decisions'"
+                }
               }
             }
           }
         }
-      }
-    ]
+      ]
+    }
   }
 }

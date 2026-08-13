@@ -69,28 +69,28 @@
         ],
         "isDefaultSort": true
       }
-    }
-  },
-  "visualContainerObjects": {
-    "title": [
-      {
-        "properties": {
-          "show": {
-            "expr": {
-              "Literal": {
-                "Value": "true"
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
               }
-            }
-          },
-          "text": {
-            "expr": {
-              "Literal": {
-                "Value": "'Top products by gross sales'"
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top products by gross sales'"
+                }
               }
             }
           }
         }
-      }
-    ]
+      ]
+    }
   }
 }
