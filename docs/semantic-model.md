@@ -20,8 +20,8 @@ all reporting goes through explicit measures.
 
 ## Measures
 
-Twenty-four measures on `fact_sales` (and three `SELECTEDVALUE` helpers on
-`ref_policy_comparison`), organized in display folders:
+Twenty-four measures — twenty-one on `fact_sales` plus three `SELECTEDVALUE`
+helpers on `ref_policy_comparison` — organized in display folders:
 
 - **Sales** — Gross Sales, Returns Value, Net Revenue, Return Rate %, Units Sold,
   Units Returned, Net Units. Returns are stored signed in the fact, so gross/net

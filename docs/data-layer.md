@@ -75,5 +75,6 @@ line accounting, key integrity and uniqueness, sale/return semantics, calendar
 continuity, and date bounds — and fails the build with a non-zero exit if any check
 breaks. The current accounting lives in [exports/qa_summary.md](../exports/qa_summary.md).
 
-Headline figures after classification: £19,702,711 gross sale revenue, −£719,763 in
-returns, £18,982,948 net over 739 days.
+Headline figures after classification, as recorded in the QA summary: £19,702,711
+gross sale revenue, £719,762 returned, £18,982,948 net over 739 days (each figure is
+rounded to the pound independently).
