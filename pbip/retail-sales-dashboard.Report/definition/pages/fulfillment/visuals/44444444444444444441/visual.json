@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "44444444444444444441",
+  "position": {
+    "x": 10,
+    "y": 10,
+    "z": 0,
+    "height": 330,
+    "width": 620,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_policy_comparison"
+                    }
+                  },
+                  "Property": "policy"
+                }
+              },
+              "queryRef": "ref_policy_comparison.policy",
+              "nativeQueryRef": "policy",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ref_policy_comparison"
+                        }
+                      },
+                      "Property": "fill_rate"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ref_policy_comparison.fill_rate)",
+              "nativeQueryRef": "Sum of fill_rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

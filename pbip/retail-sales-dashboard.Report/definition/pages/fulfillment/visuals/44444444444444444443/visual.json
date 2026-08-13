@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "44444444444444444443",
+  "position": {
+    "x": 10,
+    "y": 350,
+    "z": 2,
+    "height": 360,
+    "width": 840,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_sku_decisions"
+                    }
+                  },
+                  "Property": "sku"
+                }
+              },
+              "queryRef": "ref_sku_decisions.sku",
+              "nativeQueryRef": "sku"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_sku_decisions"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "ref_sku_decisions.description",
+              "nativeQueryRef": "description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_sku_decisions"
+                    }
+                  },
+                  "Property": "proportional_qty"
+                }
+              },
+              "queryRef": "ref_sku_decisions.proportional_qty",
+              "nativeQueryRef": "proportional_qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_sku_decisions"
+                    }
+                  },
+                  "Property": "optimized_qty"
+                }
+              },
+              "queryRef": "ref_sku_decisions.optimized_qty",
+              "nativeQueryRef": "optimized_qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_sku_decisions"
+                    }
+                  },
+                  "Property": "newsvendor_qty"
+                }
+              },
+              "queryRef": "ref_sku_decisions.newsvendor_qty",
+              "nativeQueryRef": "newsvendor_qty"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
