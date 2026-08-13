@@ -9,18 +9,21 @@ table ref_forecast_metrics
 
 	column wape
 		dataType: double
+		formatString: 0.0%
 		lineageTag: 2d2aed68-a92b-4ee1-ac53-15aaacd423b0
 		summarizeBy: none
 		sourceColumn: wape
 
 	column bias
 		dataType: double
+		formatString: +0.0%;-0.0%
 		lineageTag: 6ff3ebb3-f633-43b0-8069-202810452fee
 		summarizeBy: none
 		sourceColumn: bias
 
 	column mae
 		dataType: double
+		formatString: #,0.0
 		lineageTag: 9d1fcfb0-dc88-453d-80c7-d024f1cfd188
 		summarizeBy: none
 		sourceColumn: mae

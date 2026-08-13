@@ -33,30 +33,35 @@ table ref_policy_comparison
 
 	column fill_rate
 		dataType: double
+		formatString: 0.0%
 		lineageTag: 11b39570-f780-43e2-a55b-ed7f1e28a41e
 		summarizeBy: none
 		sourceColumn: fill_rate
 
 	column stockout_rate
 		dataType: double
+		formatString: 0.0%
 		lineageTag: 036d3314-d426-4929-94ad-608005983a58
 		summarizeBy: none
 		sourceColumn: stockout_rate
 
 	column holding_cost
 		dataType: double
+		formatString: £#,0
 		lineageTag: 2c494dc3-8726-43e2-80da-f95886c8537a
 		summarizeBy: none
 		sourceColumn: holding_cost
 
 	column shortage_cost
 		dataType: double
+		formatString: £#,0
 		lineageTag: a0c7c798-fd4d-4bb1-90bd-c1a3c11e3f8c
 		summarizeBy: none
 		sourceColumn: shortage_cost
 
 	column total_cost
 		dataType: double
+		formatString: £#,0
 		lineageTag: 3f5806b7-f4f4-456e-bb38-a723c10e5b16
 		summarizeBy: none
 		sourceColumn: total_cost

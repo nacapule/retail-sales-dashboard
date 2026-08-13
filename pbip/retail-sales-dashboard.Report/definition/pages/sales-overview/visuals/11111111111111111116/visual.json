@@ -70,5 +70,27 @@
         "isDefaultSort": true
       }
     }
+  },
+  "visualContainerObjects": {
+    "title": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "text": {
+            "expr": {
+              "Literal": {
+                "Value": "'Gross sales by country'"
+              }
+            }
+          }
+        }
+      }
+    ]
   }
 }
